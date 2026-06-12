@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BiteRush — Fast Food</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../styles/style.css"/>
+  <link rel="stylesheet" href="../styles/responsive.css"/>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav>
+    <div class="logo">Bite<span>Rush</span></div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#hero" onclick="closeMobile()">Home</a>
+    <a href="#about" onclick="closeMobile()">About</a>
+    <a href="#menu" onclick="closeMobile()">Menu</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+  </div>
+
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-tag">Now Open — Order Fresh Daily</div>
+      <h1 class="hero-title">Fast Food.<br><span class="accent">Real Flavor.</span></h1>
+      <p class="hero-sub">Burgers stacked high, fries crispy right, wraps packed tight. BiteRush — fuel your day the fast way.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn">Explore Menu</a>
+        <a href="#contact" class="btn btn-outline">Order Now</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">50+</div>
+          <div class="stat-label">Menu Items</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">10K+</div>
+          <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">30min</div>
+          <div class="stat-label">Avg Delivery</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── OFFERS TICKER ── -->
+  <div class="ticker-wrap">
+    <div class="ticker-inner">
+      <span>🍔 DOUBLE SMASH BURGER — RS. 450</span>
+      <span>🍟 LOADED FRIES — RS. 250</span>
+      <span>🌯 CRISPY WRAP — RS. 350</span>
+      <span>🥤 THICK SHAKE — RS. 280</span>
+      <span>🎉 COMBO DEAL — SAVE UP TO 30%</span>
+      <span>🍔 DOUBLE SMASH BURGER — RS. 450</span>
+      <span>🍟 LOADED FRIES — RS. 250</span>
+      <span>🌯 CRISPY WRAP — RS. 350</span>
+      <span>🥤 THICK SHAKE — RS. 280</span>
+      <span>🎉 COMBO DEAL — SAVE UP TO 30%</span>
+    </div>
+  </div>
+
+  <!-- ── ABOUT ── -->
+  <section id="about">
+    <div class="fade-in">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title">Born to Feed.<br>Built to Rush.</h2>
+      <p class="section-desc">BiteRush started with one goal: deliver bold flavors fast, without ever cutting corners on quality.</p>
+    </div>
+    <div class="about-grid fade-in">
+      <div class="about-visual">
+        <img src="../assets/images/about-hero.jpg" alt="BiteRush signature burger" />
+      </div>
+      <div>
+        <p class="about-text">We believe fast food should never mean boring food. Every item on our menu is crafted with fresh ingredients, bold seasoning, and a passion for flavor that keeps our customers coming back.</p>
+        <div class="about-points">
+          <div class="point">
+            <div class="point-icon">🔥</div>
+            <div class="point-text">
+              <h4>Fresh Daily</h4>
+              <p>All ingredients sourced and prepped fresh every single morning.</p>
+            </div>
+          </div>
+          <div class="point">
+            <div class="point-icon">⚡</div>
+            <div class="point-text">
+              <h4>Lightning Fast</h4>
+              <p>Average prep time under 10 minutes. Fast food, the real way.</p>
+            </div>
+          </div>
+          <div class="point">
+            <div class="point-icon">💯</div>
+            <div class="point-text">
+              <h4>Quality First</h4>
+              <p>No shortcuts. Every bite meets our strict quality standard.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MENU ── -->
+  <section id="menu">
+    <div class="fade-in">
+      <div class="section-label">What We Serve</div>
+      <h2 class="section-title">Our Menu</h2>
+      <p class="section-desc">From classic burgers to loaded combos — something for every craving.</p>
+    </div>
+    <div class="menu-tabs fade-in">
+      <button class="tab-btn active" onclick="filterMenu('all', this)">All</button>
+      <button class="tab-btn" onclick="filterMenu('burger', this)">🍔 Burgers</button>
+      <button class="tab-btn" onclick="filterMenu('fries', this)">🍟 Fries</button>
+      <button class="tab-btn" onclick="filterMenu('wrap', this)">🌯 Wraps</button>
+      <button class="tab-btn" onclick="filterMenu('shake', this)">🥤 Shakes</button>
+      <button class="tab-btn" onclick="filterMenu('deal', this)">🎉 Deals</button>
+    </div>
+    <div class="menu-grid fade-in" id="menuGrid"></div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section id="contact">
+    <div class="fade-in">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Place An Order<br>Or Say Hello</h2>
+      <p class="section-desc">Have a question, want to place a bulk order, or just want to say hi?</p>
+    </div>
+    <div class="contact-grid fade-in">
+      <div class="contact-info">
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <h4>Location</h4>
+            <p>Main Boulevard, Gulshan-e-Iqbal<br>Karachi, Pakistan</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div class="info-text">
+            <h4>Phone</h4>
+            <p>+92 300 1234567<br>Mon–Sun, 11am – 11pm</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">✉️</div>
+          <div class="info-text">
+            <h4>Email</h4>
+            <p>hello@biterush.pk</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🕐</div>
+          <div class="info-text">
+            <h4>Hours</h4>
+            <p>Monday – Sunday<br>11:00 AM – 11:00 PM</p>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="John" required />
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="Doe" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@email.com" required />
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <select id="subject">
+            <option value="">Select a topic</option>
+            <option>Place a Bulk Order</option>
+            <option>General Inquiry</option>
+            <option>Feedback</option>
+            <option>Partnership</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Write your message here..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-full">Send Message</button>
+        <p id="form-msg">✅ Message sent! We'll get back to you soon.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">Bite<span>Rush</span></span>
+        <p>Fast food done right. Bold flavors, fresh ingredients, and lightning-fast service — every single day.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#menu">Burgers</a></li>
+          <li><a href="#menu">Fries</a></li>
+          <li><a href="#menu">Wraps</a></li>
+          <li><a href="#menu">Shakes</a></li>
+          <li><a href="#menu">Deals</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 BiteRush. All rights reserved.</p>
+      <p>Made with ❤️ for fast food lovers.</p>
+    </div>
+  </footer>
+
+  <button id="scrollTop" aria-label="Scroll to top">↑</button>
+
+  <!-- Scripts -->
+  <script src="../scripts/menu.js"></script>
+  <script src="../scripts/main.js"></script>
+
+</body>
+</html>
